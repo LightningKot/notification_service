@@ -139,35 +139,6 @@ public class EmailControllerIntegrationTest {
         assertThat(response.getBody()).isEqualTo("User Service is running!");
     }
 
-//    @Test
-//    void sendEmail_WithInvalidJson_ShouldReturnBadRequest() {
-//        // Given - невалидный JSON
-//        String invalidJson = """
-//            {
-//                "to": "invalid-email",
-//                "subject": "",
-//                "message": ""
-//            }
-//            """;
-//
-//        HttpHeaders headers = new HttpHeaders();
-//        headers.setContentType(MediaType.APPLICATION_JSON);
-//        HttpEntity<String> entity = new HttpEntity<>(invalidJson, headers);
-//
-//        // When
-//        ResponseEntity<String> response = restTemplate.postForEntity(
-//                "/api/test/send-mail",
-//                entity,
-//                String.class
-//        );
-//
-//        // Then
-//        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
-//
-//        // Email service не должен быть вызван при невалидных данных
-//        verify(emailService, never()).sendEmail(anyString(), anyString(), anyString());
-//    }
-
     @Test
     void testUserCreated_WithMissingParameters_ShouldReturnBadRequest() {
         // When - отсутствует обязательный параметр
