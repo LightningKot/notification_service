@@ -1,0 +1,88 @@
+spring:
+  application:
+    name: user-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/mydatabase
+    username: postgres
+    password: qwe123
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        show_sql: true
+    open-in-view: false
+
+  sql:
+    init:
+      platform: postgres
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+
+
+  mail:
+    host: smtp.yandex.ru
+    port: 587
+    username: ${EMAIL_USERNAME:dvoinishnikovaanastasia@yandex.ru}
+    password: ${EMAIL_PASSWORD:ywruaqfdmpazmihe} # пароль приложения
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          ssl:
+            trust: smtp.yandex.ru
+
+
+
+# Настройки логирования
+logging:
+  level:
+    # Приложение
+    com.example: INFO
+
+    # Spring
+    org.springframework: INFO
+    org.springframework.web: WARN
+    org.springframework.security: WARN
+
+    # Kafka - минимальные логи
+    org.apache.kafka: WARN
+    org.springframework.kafka: INFO
+
+    # Отключаем шумные компоненты Kafka
+    org.apache.kafka.clients.NetworkClient: ERROR
+    org.apache.kafka.common.network: ERROR
+    org.apache.kafka.clients.Metadata: ERROR
+    org.apache.kafka.clients.consumer.internals: ERROR
+    org.apache.kafka.clients.producer.internals: ERROR
+    org.apache.kafka.common.metrics: ERROR
+    org.apache.kafka.common.utils: ERROR
+
+server:
+  port: 8084
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  kafka:
+    topic: my_user-events
+
+  email:
+    from: ${EMAIL_FROM:dvoinishnikovaanastasia@yandex.ru}
+    subject-prefix: "[MyApp]"
