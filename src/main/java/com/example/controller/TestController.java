@@ -57,6 +57,6 @@ public class TestController {
 
     @GetMapping("/health")
     public String health() {
-        return "User Service is running!";
+        return "Notification service is running!";
     }
 }
